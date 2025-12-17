@@ -241,6 +241,9 @@
         <button class="method-btn active" data-method="getFullQuotes" data-codes="sz000858,sh600519">
           getFullQuotes
         </button>
+        <button class="method-btn" data-method="getAShareCodeList" data-codes="" data-no-input="true">
+          getAShareCodeList
+        </button>
         <button class="method-btn" data-method="getAllAShareQuotes" data-codes="" data-no-input="true">
           getAllAShareQuotes
         </button>
@@ -318,7 +321,7 @@
         const codesInput = document.getElementById('codes');
         if (btn.dataset.noInput === 'true') {
           codesInput.value = '';
-          codesInput.placeholder = '无需输入（使用内置股票代码列表）';
+          codesInput.placeholder = '无需输入（从远程获取股票代码列表）';
           codesInput.disabled = true;
         } else {
           codesInput.value = btn.dataset.codes;
@@ -340,8 +343,9 @@
       const countEl = document.getElementById('count');
       const fetchBtn = document.getElementById('fetch-btn');
 
-      // getAllAShareQuotes 不需要输入代码
-      if (!codesInput && currentMethod !== 'getAllAShareQuotes') {
+      // getAShareCodeList 和 getAllAShareQuotes 不需要输入代码
+      const noInputMethods = ['getAShareCodeList', 'getAllAShareQuotes'];
+      if (!codesInput && !noInputMethods.includes(currentMethod)) {
         resultEl.textContent = '请输入股票代码';
         resultEl.className = 'result error';
         return;
@@ -366,6 +370,9 @@
         switch (currentMethod) {
           case 'getFullQuotes':
             result = await sdk.getFullQuotes(codes);
+            break;
+          case 'getAShareCodeList':
+            result = await sdk.getAShareCodeList();
             break;
           case 'getAllAShareQuotes':
             result = await sdk.getAllAShareQuotes({
