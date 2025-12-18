@@ -14,6 +14,7 @@
       --accent: #58a6ff;
       --success: #3fb950;
       --error: #f85149;
+      --code-bg: #0d1117;
     }
 
     * {
@@ -70,10 +71,61 @@
       margin-bottom: 16px;
     }
 
-    .input-group {
-      display: flex;
-      gap: 12px;
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
       margin-bottom: 16px;
+    }
+
+    .method-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .method-btn:hover {
+      border-color: var(--accent);
+      background: rgba(88, 166, 255, 0.1);
+    }
+
+    .method-btn.active {
+      border-color: var(--accent);
+      background: rgba(88, 166, 255, 0.15);
+    }
+
+    .params-section {
+      display: grid;
+      gap: 12px;
+    }
+
+    .param-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .param-label {
+      min-width: 120px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .param-label .required {
+      color: var(--error);
+      margin-left: 2px;
+    }
+
+    .param-label .optional {
+      color: var(--text-muted);
+      font-size: 11px;
+      margin-left: 4px;
     }
 
     input, select {
@@ -90,6 +142,11 @@
 
     input:focus, select:focus {
       border-color: var(--accent);
+    }
+
+    input:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
     }
 
     input::placeholder {
@@ -120,6 +177,96 @@
 
     .btn-secondary {
       background: var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-item {
+      font-size: 13px;
+    }
+
+    .info-label {
+      color: var(--text-muted);
+    }
+
+    .info-value {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .code-example {
+      margin-bottom: 16px;
+    }
+
+    .code-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 13px;
+      padding: 8px 0;
+      cursor: pointer;
+    }
+
+    .code-toggle:hover {
+      opacity: 0.8;
+    }
+
+    .code-toggle svg {
+      transition: transform 0.2s;
+    }
+
+    .code-toggle.expanded svg {
+      transform: rotate(90deg);
+    }
+
+    .code-content {
+      display: none;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-top: 8px;
+      font-family: 'SF Mono', Monaco, 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .code-content.show {
+      display: block;
+    }
+
+    .code-content .keyword {
+      color: #ff7b72;
+    }
+
+    .code-content .string {
+      color: #a5d6ff;
+    }
+
+    .code-content .comment {
+      color: #8b949e;
+    }
+
+    .code-content .function {
+      color: #d2a8ff;
     }
 
     .result {
@@ -170,52 +317,6 @@
       color: var(--error);
     }
 
-    .methods {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .method-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      text-align: left;
-      padding: 12px 14px;
-      font-size: 13px;
-    }
-
-    .method-btn:hover {
-      border-color: var(--accent);
-      background: rgba(88, 166, 255, 0.1);
-    }
-
-    .method-btn.active {
-      border-color: var(--accent);
-      background: rgba(88, 166, 255, 0.15);
-    }
-
-    .info {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .info-item {
-      font-size: 13px;
-    }
-
-    .info-label {
-      color: var(--text-muted);
-    }
-
-    .info-value {
-      color: var(--accent);
-      font-weight: 500;
-    }
-
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
@@ -228,6 +329,10 @@
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
+
+    .hidden {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -237,48 +342,17 @@
 
     <div class="card">
       <div class="card-title">选择 API 方法</div>
-      <div class="methods">
-        <button class="method-btn active" data-method="getFullQuotes" data-codes="sz000858,sh600519">
-          getFullQuotes
-        </button>
-        <button class="method-btn" data-method="getAShareCodeList" data-codes="" data-no-input="true">
-          getAShareCodeList
-        </button>
-        <button class="method-btn" data-method="getAllAShareQuotes" data-codes="" data-no-input="true">
-          getAllAShareQuotes
-        </button>
-        <button class="method-btn" data-method="getSimpleQuotes" data-codes="sz000858,sh000001">
-          getSimpleQuotes
-        </button>
-        <button class="method-btn" data-method="getFundFlow" data-codes="ff_sz000858">
-          getFundFlow
-        </button>
-        <button class="method-btn" data-method="getPanelLargeOrder" data-codes="s_pksz000858">
-          getPanelLargeOrder
-        </button>
-        <button class="method-btn" data-method="getHKQuotes" data-codes="r_hk09988">
-          getHKQuotes
-        </button>
-        <button class="method-btn" data-method="getUSQuotes" data-codes="s_usBABA">
-          getUSQuotes
-        </button>
-        <button class="method-btn" data-method="getFundQuotes" data-codes="jj000001">
-          getFundQuotes
-        </button>
-        <button class="method-btn" data-method="batchRaw" data-codes="sz000858,s_sh000001">
-          batchRaw
-        </button>
-      </div>
+      <div class="methods" id="methods"></div>
     </div>
 
     <div class="card">
       <div class="card-title">请求参数</div>
-      <div class="input-group">
-        <input type="text" id="codes" placeholder="输入股票代码，多个用逗号分隔" value="sz000858,sh600519">
+      <div class="params-section" id="params-section"></div>
+      <div class="btn-group">
         <button id="fetch-btn" onclick="fetchData()">发送请求</button>
         <button class="btn-secondary" onclick="clearResult()">清空</button>
       </div>
-      <div class="info">
+      <div class="info" id="info" style="display: none;">
         <div class="info-item">
           <span class="info-label">当前方法：</span>
           <span class="info-value" id="current-method">getFullQuotes</span>
@@ -299,6 +373,15 @@
 
     <div class="card">
       <div class="card-title">返回结果</div>
+      <div class="code-example">
+        <button class="code-toggle" id="code-toggle" onclick="toggleCode()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"></path>
+          </svg>
+          查看代码示例
+        </button>
+        <div class="code-content" id="code-content"></div>
+      </div>
       <div class="result" id="result">点击"发送请求"按钮开始测试...</div>
     </div>
   </div>
@@ -307,34 +390,252 @@
     import { StockSDK } from '../dist/index.js';
 
     const sdk = new StockSDK();
-    window.sdk = sdk; // 暴露到全局方便调试
+    window.sdk = sdk;
+
+    // 方法配置
+    const methodsConfig = {
+      getFullQuotes: {
+        name: 'getFullQuotes',
+        desc: '获取 A 股/指数全量行情',
+        params: [
+          { key: 'codes', label: '股票代码', type: 'text', default: 'sz000858,sh600519', required: true, placeholder: '多个用逗号分隔，如 sz000858,sh600519' }
+        ],
+        code: `<span class="keyword">const</span> quotes = <span class="keyword">await</span> sdk.<span class="function">getFullQuotes</span>([<span class="string">'sz000858'</span>, <span class="string">'sh600519'</span>]);
+<span class="comment">// 返回: FullQuote[]</span>
+console.log(quotes[0].name);   <span class="comment">// 五 粮 液</span>
+console.log(quotes[0].price);  <span class="comment">// 111.70</span>`
+      },
+      getSimpleQuotes: {
+        name: 'getSimpleQuotes',
+        desc: '获取简要行情',
+        params: [
+          { key: 'codes', label: '股票代码', type: 'text', default: 'sz000858,sh000001', required: true, placeholder: '多个用逗号分隔' }
+        ],
+        code: `<span class="keyword">const</span> quotes = <span class="keyword">await</span> sdk.<span class="function">getSimpleQuotes</span>([<span class="string">'sz000858'</span>, <span class="string">'sh000001'</span>]);
+<span class="comment">// 返回: SimpleQuote[]</span>
+console.log(quotes[0].name);  <span class="comment">// 五 粮 液</span>`
+      },
+      getAShareCodeList: {
+        name: 'getAShareCodeList',
+        desc: '获取全部 A 股代码列表',
+        params: [
+          { key: 'includeExchange', label: '包含交易所前缀', type: 'select', default: 'true', required: false, options: [{ value: 'true', label: '是' }, { value: 'false', label: '否' }] }
+        ],
+        code: `<span class="comment">// 包含交易所前缀（默认）</span>
+<span class="keyword">const</span> codes = <span class="keyword">await</span> sdk.<span class="function">getAShareCodeList</span>();
+console.log(codes[0]);  <span class="comment">// 'bj920000'</span>
+
+<span class="comment">// 不包含交易所前缀</span>
+<span class="keyword">const</span> pureCodes = <span class="keyword">await</span> sdk.<span class="function">getAShareCodeList</span>(<span class="keyword">false</span>);
+console.log(pureCodes[0]);  <span class="comment">// '920000'</span>`
+      },
+      getAllAShareQuotes: {
+        name: 'getAllAShareQuotes',
+        desc: '获取全部 A 股实时行情',
+        params: [
+          { key: 'batchSize', label: '批量大小', type: 'number', default: '500', required: false, placeholder: '默认 500' },
+          { key: 'concurrency', label: '并发数', type: 'number', default: '7', required: false, placeholder: '默认 7' }
+        ],
+        code: `<span class="keyword">const</span> allQuotes = <span class="keyword">await</span> sdk.<span class="function">getAllAShareQuotes</span>({
+  batchSize: <span class="string">500</span>,
+  concurrency: <span class="string">7</span>,
+  onProgress: (completed, total) => {
+    console.log(<span class="string">\`进度: \${completed}/\${total}\`</span>);
+  }
+});
+console.log(<span class="string">\`共获取 \${allQuotes.length} 只股票\`</span>);`
+      },
+      getFundFlow: {
+        name: 'getFundFlow',
+        desc: '获取资金流向',
+        params: [
+          { key: 'codes', label: '股票代码', type: 'text', default: 'sz000858', required: true, placeholder: '多个用逗号分隔' }
+        ],
+        code: `<span class="keyword">const</span> flows = <span class="keyword">await</span> sdk.<span class="function">getFundFlow</span>([<span class="string">'sz000858'</span>]);
+<span class="comment">// 返回: FundFlow[]</span>
+console.log(flows[0].mainNet);  <span class="comment">// 主力净流入</span>`
+      },
+      getPanelLargeOrder: {
+        name: 'getPanelLargeOrder',
+        desc: '获取盘口大单占比',
+        params: [
+          { key: 'codes', label: '股票代码', type: 'text', default: 'sz000858', required: true, placeholder: '多个用逗号分隔' }
+        ],
+        code: `<span class="keyword">const</span> orders = <span class="keyword">await</span> sdk.<span class="function">getPanelLargeOrder</span>([<span class="string">'sz000858'</span>]);
+<span class="comment">// 返回: PanelLargeOrder[]</span>
+console.log(orders[0].buyLargeRatio);  <span class="comment">// 买盘大单占比</span>`
+      },
+      getHKQuotes: {
+        name: 'getHKQuotes',
+        desc: '获取港股扩展行情',
+        params: [
+          { key: 'codes', label: '港股代码', type: 'text', default: '09988', required: true, placeholder: '如 09988, 00700' }
+        ],
+        code: `<span class="keyword">const</span> quotes = <span class="keyword">await</span> sdk.<span class="function">getHKQuotes</span>([<span class="string">'09988'</span>]);
+<span class="comment">// 返回: HKQuote[]</span>
+console.log(quotes[0].name);  <span class="comment">// 阿里巴巴-W</span>`
+      },
+      getUSQuotes: {
+        name: 'getUSQuotes',
+        desc: '获取美股简要行情',
+        params: [
+          { key: 'codes', label: '美股代码', type: 'text', default: 'BABA', required: true, placeholder: '如 BABA, AAPL' }
+        ],
+        code: `<span class="keyword">const</span> quotes = <span class="keyword">await</span> sdk.<span class="function">getUSQuotes</span>([<span class="string">'BABA'</span>]);
+<span class="comment">// 返回: USQuote[]</span>
+console.log(quotes[0].code);  <span class="comment">// BABA.N</span>`
+      },
+      getFundQuotes: {
+        name: 'getFundQuotes',
+        desc: '获取公募基金行情',
+        params: [
+          { key: 'codes', label: '基金代码', type: 'text', default: '000001', required: true, placeholder: '如 000001, 110011' }
+        ],
+        code: `<span class="keyword">const</span> funds = <span class="keyword">await</span> sdk.<span class="function">getFundQuotes</span>([<span class="string">'000001'</span>]);
+<span class="comment">// 返回: FundQuote[]</span>
+console.log(funds[0].name);  <span class="comment">// 华夏成长混合</span>
+console.log(funds[0].nav);   <span class="comment">// 最新净值</span>`
+      },
+      getHistoryKline: {
+        name: 'getHistoryKline',
+        desc: '获取 A 股历史 K 线（日/周/月）',
+        params: [
+          { key: 'symbol', label: '股票代码', type: 'text', default: 'sz000001', required: true, placeholder: '如 sz000001 或 000001' },
+          { key: 'period', label: 'K线周期', type: 'select', default: 'daily', required: false, options: [{ value: 'daily', label: '日线' }, { value: 'weekly', label: '周线' }, { value: 'monthly', label: '月线' }] },
+          { key: 'adjust', label: '复权类型', type: 'select', default: 'hfq', required: false, options: [{ value: '', label: '不复权' }, { value: 'qfq', label: '前复权' }, { value: 'hfq', label: '后复权' }] },
+          { key: 'startDate', label: '开始日期', type: 'text', default: '', required: false, placeholder: 'YYYYMMDD，如 20240101' },
+          { key: 'endDate', label: '结束日期', type: 'text', default: '', required: false, placeholder: 'YYYYMMDD，如 20241231' }
+        ],
+        code: `<span class="comment">// 获取日线（默认后复权）</span>
+<span class="keyword">const</span> klines = <span class="keyword">await</span> sdk.<span class="function">getHistoryKline</span>(<span class="string">'sz000001'</span>);
+
+<span class="comment">// 获取周线，前复权，指定日期范围</span>
+<span class="keyword">const</span> weeklyKlines = <span class="keyword">await</span> sdk.<span class="function">getHistoryKline</span>(<span class="string">'sz000858'</span>, {
+  period: <span class="string">'weekly'</span>,
+  adjust: <span class="string">'qfq'</span>,
+  startDate: <span class="string">'20240101'</span>,
+  endDate: <span class="string">'20241231'</span>
+});
+console.log(klines[0].date);   <span class="comment">// '2024-12-17'</span>
+console.log(klines[0].close);  <span class="comment">// 收盘价</span>`
+      },
+      getMinuteKline: {
+        name: 'getMinuteKline',
+        desc: '获取 A 股分钟 K 线/分时',
+        params: [
+          { key: 'symbol', label: '股票代码', type: 'text', default: 'sz000001', required: true, placeholder: '如 sz000001 或 000001' },
+          { key: 'period', label: 'K线周期', type: 'select', default: '1', required: false, options: [{ value: '1', label: '1分钟(分时)' }, { value: '5', label: '5分钟' }, { value: '15', label: '15分钟' }, { value: '30', label: '30分钟' }, { value: '60', label: '60分钟' }] },
+          { key: 'adjust', label: '复权类型', type: 'select', default: 'hfq', required: false, options: [{ value: '', label: '不复权' }, { value: 'qfq', label: '前复权' }, { value: 'hfq', label: '后复权' }] }
+        ],
+        code: `<span class="comment">// 获取分时数据（近 5 个交易日）</span>
+<span class="keyword">const</span> timeline = <span class="keyword">await</span> sdk.<span class="function">getMinuteKline</span>(<span class="string">'sz000001'</span>);
+
+<span class="comment">// 获取 5 分钟 K 线</span>
+<span class="keyword">const</span> kline5m = <span class="keyword">await</span> sdk.<span class="function">getMinuteKline</span>(<span class="string">'sz000858'</span>, {
+  period: <span class="string">'5'</span>,
+  adjust: <span class="string">'hfq'</span>
+});
+console.log(timeline[0].time);      <span class="comment">// '2024-12-17 09:30'</span>
+console.log(timeline[0].avgPrice);  <span class="comment">// 均价</span>`
+      },
+      getTodayTimeline: {
+        name: 'getTodayTimeline',
+        desc: '获取当日分时走势',
+        params: [
+          { key: 'code', label: '股票代码', type: 'text', default: 'sz000001', required: true, placeholder: '如 sz000001' }
+        ],
+        code: `<span class="keyword">const</span> timeline = <span class="keyword">await</span> sdk.<span class="function">getTodayTimeline</span>(<span class="string">'sz000001'</span>);
+<span class="comment">// 返回: TodayTimelineResponse</span>
+console.log(timeline.date);         <span class="comment">// '20241217'</span>
+console.log(timeline.data.length);  <span class="comment">// 240</span>
+
+<span class="keyword">const</span> first = timeline.data[0];
+console.log(first.time);      <span class="comment">// '09:30'</span>
+console.log(first.price);     <span class="comment">// 11.47（成交价）</span>
+console.log(first.avgPrice);  <span class="comment">// 11.47（均价 = 累计成交额 / 累计成交量×100）</span>
+console.log(first.volume);    <span class="comment">// 累计成交量（手）</span>`
+      }
+    };
 
     let currentMethod = 'getFullQuotes';
 
-    // 方法按钮点击
-    document.querySelectorAll('.method-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentMethod = btn.dataset.method;
-        document.getElementById('current-method').textContent = currentMethod;
-        const codesInput = document.getElementById('codes');
-        if (btn.dataset.noInput === 'true') {
-          codesInput.value = '';
-          codesInput.placeholder = '无需输入（从远程获取股票代码列表）';
-          codesInput.disabled = true;
+    // 渲染方法按钮
+    function renderMethods() {
+      const container = document.getElementById('methods');
+      container.innerHTML = Object.keys(methodsConfig).map(key => {
+        const method = methodsConfig[key];
+        return `<button class="method-btn ${key === currentMethod ? 'active' : ''}" data-method="${key}">${method.name}</button>`;
+      }).join('');
+
+      container.querySelectorAll('.method-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.method-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          currentMethod = btn.dataset.method;
+          renderParams();
+          updateCodeExample();
+          document.getElementById('current-method').textContent = currentMethod;
+        });
+      });
+    }
+
+    // 渲染参数表单
+    function renderParams() {
+      const method = methodsConfig[currentMethod];
+      const container = document.getElementById('params-section');
+      
+      container.innerHTML = method.params.map(param => {
+        let input;
+        if (param.type === 'select') {
+          input = `<select id="param-${param.key}">
+            ${param.options.map(opt => `<option value="${opt.value}" ${opt.value === param.default ? 'selected' : ''}>${opt.label}</option>`).join('')}
+          </select>`;
         } else {
-          codesInput.value = btn.dataset.codes;
-          codesInput.placeholder = '输入股票代码，多个用逗号分隔';
-          codesInput.disabled = false;
+          input = `<input type="${param.type}" id="param-${param.key}" value="${param.default}" placeholder="${param.placeholder || ''}">`;
+        }
+        
+        return `<div class="param-row">
+          <label class="param-label">
+            ${param.label}
+            ${param.required ? '<span class="required">*</span>' : '<span class="optional">(可选)</span>'}
+          </label>
+          ${input}
+        </div>`;
+      }).join('');
+    }
+
+    // 更新代码示例
+    function updateCodeExample() {
+      const method = methodsConfig[currentMethod];
+      document.getElementById('code-content').innerHTML = method.code;
+    }
+
+    // 切换代码示例显示
+    window.toggleCode = function() {
+      const toggle = document.getElementById('code-toggle');
+      const content = document.getElementById('code-content');
+      toggle.classList.toggle('expanded');
+      content.classList.toggle('show');
+    };
+
+    // 获取参数值
+    function getParamValues() {
+      const method = methodsConfig[currentMethod];
+      const values = {};
+      method.params.forEach(param => {
+        const el = document.getElementById(`param-${param.key}`);
+        if (el) {
+          values[param.key] = el.value;
         }
       });
-    });
+      return values;
+    }
 
     // 发送请求
     window.fetchData = async function() {
-      const codesInput = document.getElementById('codes').value.trim();
+      const params = getParamValues();
       const resultEl = document.getElementById('result');
+      const infoEl = document.getElementById('info');
       const statusContainer = document.getElementById('status-container');
       const statusEl = document.getElementById('status');
       const timeContainer = document.getElementById('time-container');
@@ -343,16 +644,9 @@
       const countEl = document.getElementById('count');
       const fetchBtn = document.getElementById('fetch-btn');
 
-      // getAShareCodeList 和 getAllAShareQuotes 不需要输入代码
-      const noInputMethods = ['getAShareCodeList', 'getAllAShareQuotes'];
-      if (!codesInput && !noInputMethods.includes(currentMethod)) {
-        resultEl.textContent = '请输入股票代码';
-        resultEl.className = 'result error';
-        return;
-      }
-
       // 显示加载状态
       fetchBtn.disabled = true;
+      infoEl.style.display = 'flex';
       statusContainer.style.display = 'block';
       statusEl.className = 'status loading';
       statusEl.innerHTML = '<div class="spinner"></div> 请求中...';
@@ -365,43 +659,75 @@
 
       try {
         let result;
-        const codes = codesInput.split(',').map(c => c.trim()).filter(Boolean);
 
         switch (currentMethod) {
-          case 'getFullQuotes':
+          case 'getFullQuotes': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
             result = await sdk.getFullQuotes(codes);
             break;
-          case 'getAShareCodeList':
-            result = await sdk.getAShareCodeList();
+          }
+          case 'getSimpleQuotes': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
+            result = await sdk.getSimpleQuotes(codes);
             break;
-          case 'getAllAShareQuotes':
+          }
+          case 'getAShareCodeList': {
+            result = await sdk.getAShareCodeList(params.includeExchange === 'true');
+            break;
+          }
+          case 'getAllAShareQuotes': {
             result = await sdk.getAllAShareQuotes({
+              batchSize: parseInt(params.batchSize) || 500,
+              concurrency: parseInt(params.concurrency) || 7,
               onProgress: (completed, total) => {
                 resultEl.textContent = `加载中... ${completed}/${total} 批次`;
               }
             });
             break;
-          case 'getSimpleQuotes':
-            result = await sdk.getSimpleQuotes(codes);
-            break;
-          case 'getFundFlow':
+          }
+          case 'getFundFlow': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
             result = await sdk.getFundFlow(codes);
             break;
-          case 'getPanelLargeOrder':
+          }
+          case 'getPanelLargeOrder': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
             result = await sdk.getPanelLargeOrder(codes);
             break;
-          case 'getHKQuotes':
+          }
+          case 'getHKQuotes': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
             result = await sdk.getHKQuotes(codes);
             break;
-          case 'getUSQuotes':
+          }
+          case 'getUSQuotes': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
             result = await sdk.getUSQuotes(codes);
             break;
-          case 'getFundQuotes':
+          }
+          case 'getFundQuotes': {
+            const codes = params.codes.split(',').map(c => c.trim()).filter(Boolean);
             result = await sdk.getFundQuotes(codes);
             break;
-          case 'batchRaw':
-            result = await sdk.batchRaw(codesInput);
+          }
+          case 'getHistoryKline': {
+            const options = { period: params.period, adjust: params.adjust };
+            if (params.startDate) options.startDate = params.startDate;
+            if (params.endDate) options.endDate = params.endDate;
+            result = await sdk.getHistoryKline(params.symbol, options);
             break;
+          }
+          case 'getMinuteKline': {
+            result = await sdk.getMinuteKline(params.symbol, {
+              period: params.period,
+              adjust: params.adjust
+            });
+            break;
+          }
+          case 'getTodayTimeline': {
+            result = await sdk.getTodayTimeline(params.code);
+            break;
+          }
           default:
             throw new Error('未知方法');
         }
@@ -409,13 +735,12 @@
         const endTime = performance.now();
         const duration = (endTime - startTime).toFixed(0);
 
-        // 显示成功状态
         statusEl.className = 'status success';
         statusEl.textContent = '✓ 成功';
         timeContainer.style.display = 'block';
         timeEl.textContent = `${duration}ms`;
         countContainer.style.display = 'block';
-        countEl.textContent = Array.isArray(result) ? result.length : 1;
+        countEl.textContent = Array.isArray(result) ? result.length : (result?.data?.length || 1);
 
         resultEl.textContent = JSON.stringify(result, null, 2);
         resultEl.className = 'result success';
@@ -440,21 +765,16 @@
     window.clearResult = function() {
       document.getElementById('result').textContent = '点击"发送请求"按钮开始测试...';
       document.getElementById('result').className = 'result';
-      document.getElementById('status-container').style.display = 'none';
-      document.getElementById('time-container').style.display = 'none';
-      document.getElementById('count-container').style.display = 'none';
+      document.getElementById('info').style.display = 'none';
     };
 
-    // 回车键触发请求
-    document.getElementById('codes').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') {
-        fetchData();
-      }
-    });
+    // 初始化
+    renderMethods();
+    renderParams();
+    updateCodeExample();
 
     console.log('🚀 Stock SDK Playground 已加载');
     console.log('💡 提示: 可以在控制台使用 window.sdk 直接调用 SDK 方法');
   </script>
 </body>
 </html>
-
