@@ -381,3 +381,21 @@ pnpm test:integration:full    # 全量集成回归
 ---
 
 如果这个项目对你有帮助，欢迎 Star ⭐ 或提出 Issue 反馈。
+
+
+## Monitoring
+
+stock-sdk exposes Prometheus metrics at `/actuator/prometheus`.
+
+### Key Metrics
+- `http_server_requests_seconds` — request latency (p50/p95/p99)
+- `http_server_requests_total` — request count by status code
+- `database_connections_active` — connection pool utilization
+- `jvm_memory_used_bytes` — heap usage
+- `stock-sdk_items_created_total` — business metric
+
+### Grafana Dashboard
+Import `monitoring/stock-sdk-dashboard.json` for a pre-built dashboard.
+
+### Alerts
+Example Prometheus rules in `monitoring/alerts.yml`.
