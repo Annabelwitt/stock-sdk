@@ -399,3 +399,11 @@ Import `monitoring/stock-sdk-dashboard.json` for a pre-built dashboard.
 
 ### Alerts
 Example Prometheus rules in `monitoring/alerts.yml`.
+
+
+## Terms of Use
+This project is free for non-commercial study and personal use.
+Commercial licensing requires explicit written permission from the maintainer.
+Forking for personal learning is permitted.
+## Feedback
+Open an issue for questions.
