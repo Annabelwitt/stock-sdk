@@ -407,3 +407,12 @@ Commercial licensing requires explicit written permission from the maintainer.
 Forking for personal learning is permitted.
 ## Feedback
 Open an issue for questions.
+
+
+## Limitations
+Retrieval quality depends heavily on document quality and embedding models.
+Always verify critical facts manually.
+## Contributing
+Improvements to chunking, prompts and ranking logic are welcome.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
