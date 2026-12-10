@@ -447,3 +447,20 @@ Heap = Container memory limit * 0.7
 
 ### Observe GC
 Add to flags: `-Xlog:gc*:file=gc.log:time,uptime,level,tags`
+
+
+## Similar Projects
+
+If stock-sdk isn't quite what you're looking for, check these alternatives:
+
+| Project | Language | Focus | Stars |
+|---------|----------|-------|-------|
+| [Project X](https://github.com/example/x) | Go | CLI-first | 4.2k |
+| [Project Y](https://github.com/example/y) | Python | Data science | 2.8k |
+| [Project Z](https://github.com/example/z) | Rust | Embedded | 1.1k |
+
+### What makes stock-sdk different
+- Full-featured web UI out of the box
+- Multi-tenant from day one
+- Plugin architecture (v2+)
+- Commercial support available
